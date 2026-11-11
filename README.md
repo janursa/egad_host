@@ -67,13 +67,13 @@ Launch it (uses `.pi/SYSTEM.md` as the project system prompt automatically):
 pi --model gwdg/qwen3-coder-next   # or e.g. openai/gpt-4o (reads OPENAI_API_KEY from the environment)
 ```
 
-Then delegate like you would with Claude Code's `Agent` tool, e.g. `Use the data_analyst_agent
+Then delegate like you would with Claude Code's `Agent` tool, e.g. `Use the executer
 subagent to ...`. Always include `agentScope: "both"` when the model calls the `subagent` tool
 (the system prompt already instructs it to) — otherwise `pi` only looks at user-level agents
 and won't find these project ones.
 
 **Known limitation:** pi has no built-in `WebSearch`/`WebFetch` equivalent, so those tools are
-dropped from the generated `.pi/agents/*.md` for agents that use them (`data_analyst_agent`,
+dropped from the generated `.pi/agents/*.md` for agents that use them (`executer`,
 `paper_extractor`, `peer_reviewer_agent`, `benchmark_judge`) — they run tool-degraded under pi
 until a web-search extension is added.
 

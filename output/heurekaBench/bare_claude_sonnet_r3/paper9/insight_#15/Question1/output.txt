@@ -1,0 +1,5 @@
+Both lymphoid clusters are consistently elevated across all 4 aged donors vs all 4 young donors (no overlap in per-donor proportions).
+
+<solution>
+Two lymphoid cell types were annotated in the mouse ovary atlas: T-lymphocytes and B-lymphocytes. Both increase markedly with age. T-lymphocytes rise from 2.3% of cells in young ovaries to 8.8% in aged ovaries (~3.8-fold increase), and B-lymphocytes rise from 0.5% to 2.7% (~5.4-fold increase, the largest relative increase of any annotated cell type). Per-donor analysis (4 young, 4 aged) confirms this is consistent across replicates: T-lymphocyte proportion ranges 1.6-2.9% in young donors vs 8.1-10.4% in aged donors, and B-lymphocyte proportion ranges 0.4-0.8% in young donors vs 1.1-4.1% in aged donors, with no overlap between age groups for either population. B-lymphocytes show the greatest relative (fold-change) increase, while T-lymphocytes show the largest absolute increase in proportion and are the more abundant lymphoid population overall in aged tissue.
+</solution>

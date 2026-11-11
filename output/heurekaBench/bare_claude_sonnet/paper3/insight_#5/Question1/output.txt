@@ -1,0 +1,13 @@
+Full dataset confirms the same 200 VA6 cells among all cell types. I have enough to answer.
+
+<solution>
+VA6 is a rare adipocyte subpopulation in human visceral adipose tissue (hVAT), comprising only 200 of 15,460 profiled adipocyte nuclei (~1.3%), making it the second-smallest of eight adipocyte subtypes (VA1–VA8). It is detected in all 10 donors sampled and across the full range of donor BMI (23.8–44.1), skewed toward female donors (188/200 cells), with no disease annotation difference (all "normal").
+
+Compared to the other adipocyte subtypes, VA6 nuclei show markedly poorer sequencing/library metrics: mean percent.mt of ~1.6% versus <0.03% in every other subtype, elevated ribosomal transcript content, and substantially lower total UMI counts (mean ~2,833 vs 5,000–8,000+) and detected genes (~1,425 vs 2,200–3,300), indicating VA6 nuclei are of lower RNA/library quality relative to other subtypes.
+
+Despite this, VA6 retains strong core adipocyte identity: it shows the highest or near-highest expression among all subtypes of ADIPOQ, LEP, PPARG, FABP4, ACACB, and PDE3B, and markedly elevated CFD (adipsin) expression (~4-fold higher than most other subtypes). In contrast, VA6 shows the lowest expression of UCP1 (near absent, indicating no thermogenic/beige character) and reduced expression of lipolysis-associated genes LIPE and PNPLA2 relative to other subtypes.
+
+Differential expression (VA6 vs. all other adipocyte subtypes, Wilcoxon) is dominated by mitochondrial genes (MT-CO3, MT-ATP6, MT-CYB, MT-CO2, MT-ND1-5, MT-CO1) and ribosomal/housekeeping transcripts, alongside adipocyte-relevant genes ACACB, PDE3B, PLCG2, GSN, EBF1, ZBTB16, FOXO1, RORA, FKBP5, ADIRF, and CFD — all significantly upregulated (adjusted p < 1e-6).
+
+Overall, VA6 characterizes a rare, low-RNA-content/low-quality adipocyte population with preserved and even elevated expression of core lipid-storage and adipogenic genes (ADIPOQ, LEP, PPARG, FABP4, ACACB, CFD) but blunted lipolytic (LIPE, PNPLA2) and thermogenic (UCP1) gene expression, distinguishing it from the other, higher-quality VAT adipocyte subtypes.
+</solution>

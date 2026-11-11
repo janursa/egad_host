@@ -1,0 +1,19 @@
+The dataset has no Cdx1 deletion group and no organoids, so it can't show what deleting Cdx1 does to domain E gene expression. `obs` has no genotype, knockout or organoid column. The 19,847 cells are wild-type, in vivo, from a pooled donor. Everything below is a proxy from natural Cdx1 variation, so it shows association, not effect. Findings are in `/home/jnourisa/projs/ongoing/egad/temp/heureka_r1b_paper8_11_question1/findings.md`; the analysis outputs are in `phase_0/analysis/results/` in the same folder. During the run, one executer script failed at its last table (an object column) and was fixed and rerun.
+
+<solution>
+The dataset contains only wild-type in vivo epithelial cells (19,847 cells, pooled donor). It has no Cdx1 deletion group and no organoids, so the effect of Cdx1 deletion on domain E (segments 25-30) gene expression cannot be measured directly. The results below are a proxy based on natural Cdx1 variation, and they show association, not causation.
+
+Cdx1 rises from proximal to distal. Mean expression by domain A/B/C/D/E is 0.43/0.50/0.56/0.61/0.70, and the fraction of cells expressing it is 0.49 to 0.68. The rise holds within stem, transit-amplifying (TA) and enterocyte cells. Cdx2 is higher and flatter (mean 0.67 to 0.89).
+
+Within domain E, cells with detected Cdx1 (2,885 cells) differ from cells without it (1,366 cells). The Cdx1-detected cells have higher Hmgn2, Lgals2, Vps13a, Cpne3, Ptma, Selenoh and Sms. These up genes enrich for translation, mitochondrial translation, mRNA splicing and DNA replication. They have lower Prap1, Cd74, Ezr, Cdh17, Ace2, Aldob, Neat1, H2-Aa and B2m. These down genes enrich for lipid and cholesterol transport, chylomicron assembly and absorption.
+
+This contrast is mostly cell-type composition. Cdx1 is detected in more tuft-like and TA cells (75-90%) and in fewer enterocytes (55%). The signal is consistent within enterocytes. In stem and TA cells the up genes keep their direction but the down genes do not, and few genes beyond Cdx1 are significant. Covariate-adjusted models keep the sign for 99.7% of the top 300 genes.
+
+Within domain E stem/TA cells, gene correlations with Cdx1 are all weak (|rho| <= 0.12). The top positive genes are Cenpe, Noxa1, Reg3g and Mki67, and the top negative genes are ribosomal.
+
+Regional markers change strongly toward domain E: Fabp6, Slc10a2 and Hoxb9 rise, while Gsta1, Lct and Fabp1 fall. Their correlation with Cdx1 within cell type is weak (|rho| < 0.11), so they are not clearly Cdx1-linked.
+
+Noxa1 and Reg3g are higher in E than in other domains and weakly Cdx1-correlated. These are candidate Cdx1-associated genes only.
+
+Cell-level p-values are inflated because there are no replicates, and Cdx2 co-varies with Cdx1.
+</solution>

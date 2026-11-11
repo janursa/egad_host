@@ -1,0 +1,5 @@
+Both lymphoid populations expand markedly with age, with B cells showing the largest relative increase.
+
+<solution>
+Among the annotated cell types in this aged mouse ovary atlas, the two lymphoid populations are B-lymphocytes and T-lymphocytes, and both increase substantially in the aged (OLD) ovary relative to young. B-lymphocytes show the greatest relative increase: from 41 cells (0.49% of young cells) to 161 cells (2.66% of old cells), a ~5.4-fold increase in proportion. T-lymphocytes also increase strongly, from 193 cells (2.33% of young cells) to 535 cells (8.85% of old cells), a ~3.8-fold increase. These are the largest proportional gains of any cell type in the dataset (compared to, e.g., ~1.8-fold for phagocytes/macrophages), while granulosa and stromal populations (Granulosa A/B, Stroma B) decline with age. This indicates that lymphoid infiltration, particularly B cells followed by T cells, is the most pronounced immune compositional change in the aging ovary in this dataset.
+</solution>

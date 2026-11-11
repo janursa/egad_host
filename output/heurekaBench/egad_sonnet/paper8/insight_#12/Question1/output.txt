@@ -1,0 +1,19 @@
+The dataset has no diet or condition information, so a response to dietary challenges can't be measured. `findings.md` is final and describes the baseline programs of domains A, B and C instead.
+
+I saved a lightly condensed version of the synthesizer's findings, not the verbatim text, and it passed the header check. The interpreter's data read was blocked by a hook, so it built the openness table from the prompt alone. The planner then found the missing diet metadata, and the executer re-checked and confirmed it. I also skipped the user-feedback steps and didn't archive, per the run notes. I did not write `readme.md`.
+
+<solution>
+The dataset cannot show how enterocyte domains respond to dietary challenges. It contains no diet or condition metadata and no replicate IDs: donor_id is "pooled", and all cells are from normal 3-month-old mice in one baseline state. What the data does show is how domains A (segments 1-2), B (3-9) and C (10-17) differ at baseline. Enterocyte counts are A 264, B 688 and C 1200. Genes up versus the other domains (FDR<0.05, log2FC>0.5) number 674 in A, 799 in B and 389 in C.
+
+Domain A is enriched for iron and mineral handling and for xenobiotic and fatty-acid metabolism. Its top genes are S100g, Slc40a1, Alpi, Reg1, Fth1, Papss2, Slc13a1 and Gsta4. Enriched terms include KEGG xenobiotic P450 (FDR 2e-14), retinol, fatty acid degradation and PPAR, and GO long-chain fatty acid metabolism.
+
+Domain B is enriched for lipid and xenobiotic metabolism. Its top genes are Ces1f, Acadl, Adh1, Rbp2, Fabp1, Aadac and Gsta1. Enriched terms include KEGG xenobiotic P450, pentose/glucuronate and retinol, and GO ribosome biogenesis and fatty acid transport.
+
+Domain C is enriched for carbohydrate and peptide digestion and for cholesterol, vitamin and ion uptake. Its top genes are Anxa4, Guca2a, Spink1, Ceacam1, Selenop, Npc1l1, Dpep1, Mgam, Dpp4 and Slc15a1. Enriched terms include KEGG protein digestion/absorption (FDR 1.5e-7), cholesterol metabolism, and vitamin and carbohydrate digestion/absorption, and GO sodium and metal ion transport.
+
+Expression changes gradually from proximal to distal segments. Fth1, Cbr1, Gsta4 and Fabp1 fall with segment (Spearman -0.88 to -0.99). Sis, Slc7a9, Npc1l1, Mgam and Apoc3 rise (0.85 to 0.92). A and B share 162 up genes, while A and C share none and B and C share none. B and C differ most (B>C 1390 genes, C>B 321), then A and C (A>C 1400, C>A 434), and A and B differ least (A>B 144, B>A 89).
+
+By inference only, and not testable here: A and B are set up for lipid, xenobiotic and iron handling, and C for carbohydrate, peptide and cholesterol uptake. Diets rich in these nutrients would plausibly engage these domains.
+
+Caveats: domain C is 94% female and sex was not adjusted for. There are no donor replicates, so the segment pseudobulk check (100% direction agreement) is weak. Lct is lower in A than C, Apoa4 is flat, and Fabp6 is expressed in about 87% of cells in all three domains, which departs from classic proximal/distal marker patterns.
+</solution>

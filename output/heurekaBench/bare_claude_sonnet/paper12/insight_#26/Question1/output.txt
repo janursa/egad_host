@@ -1,0 +1,13 @@
+<solution>
+Dataset: 12,330 microglia (barrel cortex, mouse) from Control vs whisker-Deprived animals at P5 and P7, resolved into 8 subpopulations (Baseline, G1/M-early, G1/M-late, S-phase, Neuronal-like, Immature Phagocytic, Interferon-response, Macrophage).
+
+Sensory deprivation at P5 induces a marked, transient interferon-response microglial state: this cluster (marked by Ifitm3, Isg15, Oasl2, Rnf213, Stat1, Bst2, Trim30a, Slfn5) expands from 0.47% of microglia in Control_P5 to 11.0% in Deprived_P5, while remaining negligible in both P7 groups (0.56% Control, 0.40% Deprived). Pseudobulk differential expression between Deprived and Control confirms this at P5, with the top upregulated genes in deprived microglia being interferon-stimulated genes (Ifitm3, Oasl2, Trim30a, Stat1, Rnf213, Isg15, Rtp4, Slfn5); by P7 this signature is gone, and the Deprived vs Control differences are instead dominated by ribosomal/translation-related transcripts, indicating the interferon activation triggered by early deprivation is resolved by P7.
+
+The Immature Phagocytic population (Apoe, Trem2, Tyrobp, Ctsb/Ctsl, Lyz2 — a DAM/PAM-like lipid-clearance and phagocytic signature) declines with deprivation at both ages, most strongly at P7 (6.6% Control vs 3.6% Deprived), and to a lesser extent at P5 (15.7% Control vs 12.6% Deprived), suggesting reduced phagocytic/engulfment activity under deprivation, particularly once the interferon response has subsided.
+
+Proliferative microglia (combined G1/M-early, G1/M-late, S-phase) increase from ~31% of the population at P5 to ~46% at P7 in both conditions equally, indicating this expansion is an age-driven developmental process largely unaffected by deprivation status.
+
+The Macrophage (perivascular, Pf4/Mrc1/Stab1/F13a1-high) and Neuronal-like (Meg3/Nrxn1-high, likely engulfed neuronal material) clusters remain small and show only minor, non-systematic shifts with deprivation (Macrophage: 1.1%→2.0% Control-to-Deprived at P7).
+
+Overall, developmental sensory deprivation drives an age-restricted (P5-specific) surge of interferon-activated microglia coupled with a reduction in the phagocytic/DAM-like microglial state, while proliferative microglial expansion follows normal developmental timing independent of deprivation.
+</solution>

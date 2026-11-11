@@ -35,7 +35,7 @@ def load_agents() -> set:
     return names | EXTRA_AGENTS
 
 
-def add_entry(issue_tag: str, agents: list, task: str, lesson: str) -> dict:
+def validate_entry(issue_tag: str, agents: list, lesson: str) -> None:
     tags = load_tags()
     if issue_tag not in tags:
         raise ValueError(f"Unknown issue_tag '{issue_tag}'. Known: {sorted(tags)}. "
@@ -54,7 +54,28 @@ def add_entry(issue_tag: str, agents: list, task: str, lesson: str) -> dict:
     if n_words >= MAX_LESSON_WORDS:
         raise ValueError(f"lesson too long ({n_words} words, max {MAX_LESSON_WORDS}).")
 
+
+def read_all() -> list:
+    if not BLOB_FILE.exists():
+        return []
+    return [json.loads(l) for l in BLOB_FILE.read_text().splitlines() if l.strip()]
+
+
+def _write_all(entries: list) -> None:
+    tmp = BLOB_FILE.with_suffix(".tmp")
+    tmp.write_text("".join(json.dumps(e) + "\n" for e in entries))
+    tmp.replace(BLOB_FILE)
+
+
+def _next_id(entries: list) -> str:
+    return "L%d" % (max([int(e["id"][1:]) for e in entries if e.get("id")] or [0]) + 1)
+
+
+def add_entry(issue_tag: str, agents: list, task: str, lesson: str) -> dict:
+    validate_entry(issue_tag, agents, lesson)
+    entries = read_all()
     entry = {
+        "id": _next_id(entries),
         "issue_tag": issue_tag,
         "agents": agents,
         "task": task,
@@ -65,6 +86,20 @@ def add_entry(issue_tag: str, agents: list, task: str, lesson: str) -> dict:
     with BLOB_FILE.open("a") as f:
         f.write(json.dumps(entry) + "\n")
     return entry
+
+
+def update_entry(entry_id: str, lesson: str, agents: list = None) -> dict:
+    entries = read_all()
+    for e in entries:
+        if e.get("id") == entry_id:
+            validate_entry(e["issue_tag"], agents or e["agents"], lesson)
+            e["lesson"] = lesson.strip()
+            if agents:
+                e["agents"] = agents
+            e["date"] = datetime.date.today().isoformat()
+            _write_all(entries)
+            return e
+    raise ValueError(f"No lesson with id '{entry_id}'.")
 
 
 def retrieve(agent: str = None, issue_tag: str = None) -> list:
@@ -109,14 +144,14 @@ def _demo() -> None:
         LIST_FILES = (listmd,)
         TAGS_FILE.write_text(json.dumps({"stat_approach": "statistical method issues"}))
         BLOB_FILE.write_text("")
-        listmd.write_text("| `data_analyst_agent` | sonnet | ... |\n")
+        listmd.write_text("| `executer` | sonnet | ... |\n")
 
         entry = add_entry(
-            "stat_approach", ["data_analyst_agent"], "aging_clock_task",
+            "stat_approach", ["executer"], "aging_clock_task",
             "Situation: used wrong cohort. Lesson: check age distribution first.",
         )
         assert entry["source"] == "HUMAN"
-        got = retrieve(agent="data_analyst_agent")
+        got = retrieve(agent="executer")
         assert len(got) == 1 and got[0]["lesson"] == entry["lesson"]
         assert retrieve(agent="orchestrator") == []  # EXTRA_AGENTS is valid for add, not retrieved here
         try:

@@ -1,0 +1,11 @@
+eTregs (effector regulatory T cells) are the dominant source: highest total contribution (113.9, ~43% of total LP Il10 signal), highest mean expression among substantial populations (0.67), and highest fraction of Il10+ cells (31%, n=170). Combined with Prolif-Tregs (proliferating Tregs, 45% positive), Treg subsets account for >49% of total lamina propria Il10 signal. Macrophages (Mac.Il1b+, Mac.Cd206+) are the second major source (~45% of signal combined), but no single myeloid subset matches eTregs individually.
+
+<solution>
+In the lamina propria of small intestine subset (tissue == "lamina propria of small intestine", n=2337 cells), Il10 expression is concentrated almost entirely in two lineages: T cells (ILCs-T.cells, driven by Tregs) and Myeloid cells (macrophages), which together account for essentially all Il10 signal (B-PCs and other lineages contribute negligibly or zero).
+
+Among individual cell-type annotations (final_annotation), effector regulatory T cells (eTregs) are the single largest contributor: they show the highest total Il10 signal (sum of normalized expression ≈113.9, ~43% of the total LP Il10 signal of ≈263.5), a high mean expression (0.67), and the largest fraction of Il10-positive cells among common populations (31.2% of 170 cells). Proliferating Tregs (Prolif-Tregs) show an even higher per-cell frequency of Il10+ cells (45% of 20 cells) and highest mean expression (0.85), reinforcing that Treg subsets are Il10-high.
+
+Macrophage subsets (Mac.Il1b+ and Mac.Cd206+) are the second major source, together contributing ~119 units (about 45% of total signal), but each individual macrophage subset contributes less than the eTreg population alone. Other populations (naive/memory CD4 T cells, dendritic cells, plasma cells, fibroblasts, endothelial cells) show essentially no Il10 expression (0% or near-0% positive cells).
+
+Conclusion: Regulatory T cells, specifically the effector Treg (eTregs) subset, are the primary immune population contributing to Il10 expression in the lamina propria, with lamina propria macrophages (Mac.Il1b+/Mac.Cd206+) as a secondary but substantial source.
+</solution>

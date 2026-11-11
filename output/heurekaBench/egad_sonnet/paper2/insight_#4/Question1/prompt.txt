@@ -1,0 +1,25 @@
+Task: Analyze the provided single-cell dataset and answer the biology question.
+
+Input Data:
+Path: /vol/projects/jnourisa/egad/external/scHeurekaBench/scheurekabench/benchmark/scdata/paper2/data/dataset1.h5ad
+Description: All cells from human cardiac tissue with myocarditis and healthy controls
+
+Path: /vol/projects/jnourisa/egad/external/scHeurekaBench/scheurekabench/benchmark/scdata/paper2/data/my_dataset.h5ad
+Description: Myeloid cells from human cardiac tissue with myocarditis and healthy controls
+
+Question:
+What compositional changes in myeloid cell populations are observed across different myocarditis conditions?
+
+Output Format:
+Return the summary of an answer wrapped inside XML-style tags <solution> and </solution>.
+
+Guidelines for the output format:
+- Base the answer strictly on the results derived from the dataset.
+- Provide a fact-based summary (not a narrative or manuscript-style report).
+- Do not use extra formatting such as bullet points or section headers.
+- Include all key findings that directly address the question, emphasizing those most relevant to the answer.
+
+Run notes (benchmark, headless):
+- No user is available. Wherever the workflow asks the user (interpretation choices, clarifications), pick the recommended/most plausible option yourself, record it in log.md, and continue. Do not archive.
+- Use task name `heureka_r1_paper2_4_question1`.
+- When findings.md is final, end your last message with the <solution>...</solution> answer, written from findings.md.

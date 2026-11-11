@@ -1,0 +1,5 @@
+running: paper8 | insight #12 | Question1
+  !! no <solution> in ../../temp/heurekaBench/egad_sonnet_r1/paper8/insight_#12/Question1/output.txt
+
+results: ../../temp/heurekaBench/egad_sonnet_r1/processed_results.json
+running: paper8 | insight #12 | Question1

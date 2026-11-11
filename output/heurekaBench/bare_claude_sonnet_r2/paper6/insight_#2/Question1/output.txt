@@ -1,0 +1,5 @@
+I have enough to answer.
+
+<solution>
+In this dataset, LP eTregs (n=170) are transcriptionally distinct from other Treg populations (cTregs n=246, Prolif-Tregs n=50, Wilcoxon test, all tissues combined). LP eTregs show significant upregulation of effector/tissue-residency and immunoregulatory genes: Gzmb, Il10, Areg, Ctla4, Icos, Tnfrsf18 (GITR), Ccr2, Ly6a, S100a4, S100a6, Lgals1, Ifngr1, Vim, Cdkn1a, Ahnak, Klf6, Jund and Odc1. Conversely, LP eTregs show strong downregulation of naive/central Treg and lymph-node-homing genes: Tcf7, Lef1, Ccr7, Sell, Satb1 and Foxp1. Canonical Treg identity genes (Foxp3, Il2ra, Ikzf2, Rorc, Gata3) show no significant difference between the groups, indicating that eTreg identity is defined by loss of the naive/circulating (Tcf7/Lef1/Ccr7/Sell-high) transcriptional program and gain of an effector, tissue-adapted, chemokine-receptor and cytokine (Il10, Gzmb, Ccr2, Areg, Ctla4, Icos) signature rather than by differential expression of core Foxp3-lineage genes.
+</solution>

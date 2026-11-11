@@ -1,0 +1,13 @@
+<solution>
+Dataset: 12,330 cells, all annotated as microglia (barrel cortex, mouse), split by condition (Control n=7,049 vs whisker-Deprived n=5,281, a developmental sensory-deprivation stress) and by age (P5, P7). Cells cluster into 8 microglial states: Baseline, G1/M-early, G1/M-late, S-Phase, Immature Phagocytic, Interferon-response, Macrophage, Neuronal-like.
+
+The most pronounced deprivation-induced change is a large, age-restricted expansion of the Interferon-response microglia cluster: at P5 this population rises from 0.47% (Control) to 11.0% of microglia (Deprived), a ~23-fold increase, while at P7 it stays low and unchanged (0.56% vs 0.40%). This cluster is marked by high expression of type I interferon-stimulated genes (Stat1, Isg15, Oasl2, Irf7, Ifit3), confirming it as a genuine interferon-activated microglial state rather than a technical artifact.
+
+Immature Phagocytic microglia decrease with deprivation at both ages (P5: 15.7%→12.6%; P7: 6.6%→3.6%), indicating a reduced phagocytic/immature microglial pool under sensory deprivation.
+
+Neuronal-like microglia increase with deprivation specifically at P7 (8.1%→12.1%), while remaining stable at P5.
+
+Proliferative states (G1/M-early, G1/M-late, S-Phase) and Macrophage-like cells show only modest shifts between conditions, without the strong age-dependence seen in the interferon-response and immature phagocytic clusters.
+
+Overall, developmental sensory stress (whisker deprivation) during cortical remodeling triggers a transient, critical-period-specific (P5, not P7) surge of type I interferon-responsive microglia, accompanied by a decline in immature phagocytic microglia and an age-dependent rise in neuronal-like microglia, indicating that microglial state composition — not just overall abundance — is reshaped by developmental stress in a time-window-dependent manner. Data are pooled per condition/age (no biological replicates), so these are population-level proportion shifts rather than statistically tested per-animal effects.
+</solution>

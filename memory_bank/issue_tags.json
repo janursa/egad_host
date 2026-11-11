@@ -6,5 +6,5 @@
   "cohort-selection": "Cohort/sample inclusion, exclusion, or sizing was inadequate for the intended comparison.",
   "method-choice": "A simpler/more appropriate method existed but a more complex or inappropriate one was used instead.",
   "rendering-bug": "Bugs in how markdown gets rendered to the review-artifact HTML dashboard",
-  "planner-scope": "Planner (study_designer_agent) did execution-level work (inspecting/deciding on actual data content) that belongs to the analyst, or vice versa."
+  "planner-scope": "Planner (planner) did execution-level work (inspecting/deciding on actual data content) that belongs to the analyst, or vice versa."
 }

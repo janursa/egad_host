@@ -1,0 +1,9 @@
+The pipeline stopped at synthesis: the synthesizer could not write `findings.md`. Its Write call was refused with "subagents must return findings as text". I did not write the file myself, because your rule is to stop and flag framework problems.
+
+- **Likely cause:** the refusal probably comes from a hook or permission rule that conflicts with `agents/synthesizer.md`, which requires that file. I haven't confirmed which one.
+- **Where the draft is:** the synthesizer returned the full findings text, including the draft `<solution>` paragraph, in its final message. Nothing was saved to disk.
+- **Completed stages:** interpretation, design and execution ran cleanly. The executer's report is at `temp/heureka_r1_paper6_2_question1/phase_0/analysis/execute_report.md`.
+- **Data caveat:** `donor_id` is "pooled" for every cell, so differential expression is cell-level only and its p-values are inflated.
+- **Missing enrichment:** the online enrichment call hit HTTP 429, so pathway themes come from curated gene lists instead.
+
+To finish the run, either tell me to write `findings.md` from the synthesizer's text, or fix the Write restriction and I'll re-run the synthesizer. I'll give the final `<solution>` once `findings.md` exists.

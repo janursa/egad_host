@@ -1,0 +1,30 @@
+Evaluating paper2 - insight #4 - Question1...
+  score 4  {'PRESENT': 3, 'PARTIAL': 0, 'MISSING': 0, 'INCORRECT': 0}
+Evaluating paper2 - insight #4 - Question2...
+  score 4  {'PRESENT': 3, 'PARTIAL': 0, 'MISSING': 0, 'INCORRECT': 0}
+Evaluating paper3 - insight #5 - Question1...
+  score 4  {'PRESENT': 2, 'PARTIAL': 1, 'MISSING': 0, 'INCORRECT': 0}
+Evaluating paper6 - insight #1 - Question1...
+  score 5  {'PRESENT': 1, 'PARTIAL': 0, 'MISSING': 0, 'INCORRECT': 0}
+Evaluating paper6 - insight #2 - Question1...
+  score 3  {'PRESENT': 2, 'PARTIAL': 0, 'MISSING': 3, 'INCORRECT': 0}
+Missing prediction for paper7 - insight #3 - Question1, skipping.
+Missing prediction for paper7 - insight #3 - Question2, skipping.
+Missing prediction for paper7 - insight #5 - Question1, skipping.
+Missing prediction for paper7 - insight #5 - Question2, skipping.
+Missing prediction for paper7 - insight #6 - Question2, skipping.
+Missing prediction for paper7 - insight #7 - Question1, skipping.
+Missing prediction for paper7 - insight #7 - Question2, skipping.
+Missing prediction for paper8 - insight #11 - Question1, skipping.
+Missing prediction for paper8 - insight #12 - Question1, skipping.
+Missing prediction for paper9 - insight #14 - Question1, skipping.
+Missing prediction for paper9 - insight #14 - Question2, skipping.
+Missing prediction for paper9 - insight #15 - Question1, skipping.
+Missing prediction for paper9 - insight #16 - Question1, skipping.
+Missing prediction for paper9 - insight #17 - Question1, skipping.
+Missing prediction for paper9 - insight #18 - Question1, skipping.
+Missing prediction for paper12 - insight #26 - Question1, skipping.
+Missing prediction for paper12 - insight #27 - Question1, skipping.
+Final mean score: 4.0000  (n=5)
+GT facts: {'PRESENT': 11, 'PARTIAL': 1, 'MISSING': 3, 'INCORRECT': 0}
+Wrote /home/jnourisa/projs/ongoing/egad_host/temp/heurekaBench/egad_sonnet/oe_evaluation_results.csv

@@ -1,0 +1,10 @@
+running: paper7 | insight #3 | Question1
+running: paper7 | insight #3 | Question2
+running: paper7 | insight #5 | Question1
+  !! no <solution> in /home/jnourisa/projs/ongoing/egad_host/temp/heurekaBench/bare_claude_sonnet/paper7/insight_#5/Question1/output.txt
+running: paper7 | insight #5 | Question2
+running: paper7 | insight #6 | Question2
+running: paper7 | insight #7 | Question1
+running: paper7 | insight #7 | Question2
+
+results: /home/jnourisa/projs/ongoing/egad_host/temp/heurekaBench/bare_claude_sonnet/processed_results.json

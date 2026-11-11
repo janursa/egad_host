@@ -1,0 +1,15 @@
+Both raw-cell and per-patient-averaged proportions agree closely, confirming the pattern is robust across conditions.
+
+<solution>
+Myeloid compartment composition shifts markedly across myocarditis-related conditions relative to Control, based on 10,363 myeloid cells (16 author-annotated subtypes) from cardiac tissue.
+
+Tissue-resident, homeostatic macrophage subsets (MP_LYVE1hi/MHCII_lo and MP_FOLR2, and to a lesser extent MP_OSM) are depleted in disease states: MP_LYVE1hi/MHCII_lo drops from ~21-26% of myeloid cells in Control to ~14-16% in MIS-C, and to <2% in Non-COVID-19, Post-COVID-19, Post-Vaccination and MIS-C follow-up myocarditis; MP_FOLR2 falls from ~11-12% in Control to ≤2.4% in all disease conditions; MP_OSM falls from ~10% in Control to <1% in Non-COVID-19/Post-COVID-19/Post-Vaccination/MIS-C follow-up (and ~2% in MIS-C).
+
+Conversely, a specific macrophage state, MP_LYVE1lo/MHCII_hi, expands substantially, rising from ~26-30% in Control to ~55-64% of myeloid cells in Non-COVID-19, Post-COVID-19, Post-Vaccination and MIS-C follow-up myocarditis, and more modestly to ~20% in acute MIS-C, becoming the dominant myeloid population in convalescent/post-infectious myocarditis conditions.
+
+Monocyte-derived and inflammatory populations expand in disease, most prominently in acute MIS-C: MO_CD16 monocytes rise from 0.4-0.5% (Control) to ~8-9% in MIS-C (versus 2-5% in the other disease conditions); MO_VCAN monocytes rise from ~2% (Control) to ~13% in MIS-C and ~5-9% in the other myocarditis conditions; cDC2 dendritic cells increase from ~3% (Control) to ~12% in MIS-C and to ~11-13% in Non-COVID-19, Post-COVID-19, Post-Vaccination and MIS-C follow-up; MP_prolif_DCN and MP_NFKB (inflammatory/activated macrophage states) are also elevated in MIS-C (~5-7% each) compared to Control (~1.6-2.5%).
+
+Proliferating macrophages (MP_prolif, coarse "cycling macrophage") are highest in Control (~6.6-7.1%) and MIS-C (~5-5.1%) but markedly reduced (~0.8-1.4%) in Non-COVID-19, Post-COVID-19, Post-Vaccination and MIS-C follow-up.
+
+Overall, the coarse macrophage:monocyte:dendritic-cell ratio also shifts: monocytes increase from 2.3% (Control) to 21.7% of myeloid cells in acute MIS-C (the largest monocyte expansion of any condition), while CD141+ dendritic cells increase from 3.2% (Control) to 12.8-13.3% across MIS-C, Non-COVID-19, Post-COVID-19 and Post-Vaccination. These patterns were consistent whether computed from pooled cell counts or averaged per patient, indicating a shift from resident, homeostatic macrophage states toward monocyte-derived/inflammatory and MHCII-high macrophage/DC states in myocarditis, with the most pronounced monocyte and inflammatory-macrophage influx seen in acute MIS-C and the strongest expansion of the MP_LYVE1lo/MHCII_hi state seen in convalescent/post-infectious myocarditis.
+</solution>

@@ -1,0 +1,13 @@
+<solution>
+Myeloid cell composition (author_cell_type) differs markedly between healthy control and myocarditis-related conditions (Non-COVID-19, Post-Vaccination, Post-COVID-19, MIS-C, MIS-C follow-up), based on 10,363 myeloid cells from 43 patients.
+
+Resident, homeostatic macrophage subsets dominate in controls but are strongly depleted in disease: MP_LYVE1hi/MHCII_lo drops from 20.6% of myeloid cells in Control to 0.9-2.9% in Non-COVID-19, Post-Vaccination and Post-COVID-19 (only MIS-C retains a higher fraction, 13.9%, but n=2 patients). MP_FOLR2 falls from 10.9% (Control) to 0.4-2.4% in all disease groups, and MP_OSM falls from 10.5% (Control) to 0.3-2.1%.
+
+Conversely, MP_LYVE1lo/MHCII_hi macrophages, a less differentiated/inflammatory-associated resident population, expand from 29.8% in Control to 59-61% in Non-COVID-19, Post-Vaccination and Post-COVID-19, and to 74.1% in the single MIS-C follow-up sample; in acute MIS-C this population is comparatively lower (20.3%).
+
+Monocyte-derived and dendritic populations increase with disease: MO_VCAN rises from 1.7% (Control) to 5.4-12.8% across disease conditions (highest in MIS-C). MO_CD16 rises from 0.5% (Control) to 2.4-8.9%, peaking in MIS-C (8.9%) and returning to 0% at MIS-C follow-up. cDC2 increases roughly 4-fold, from 2.8% (Control) to ~12% in Non-COVID-19, Post-Vaccination, Post-COVID-19 and MIS-C.
+
+Inflammatory MP_NFKB is elevated in Non-COVID-19 (4.5%) and MIS-C (5.6%) relative to Control (1.6%). Proliferating macrophage fractions (MP_prolif, MP_prolif_DCN) are also elevated in MIS-C (5.1% and 6.5%, respectively) compared with other disease states (~0.7-1.5%).
+
+Overall, disease/myocarditis-associated conditions show a shift away from resident LYVE1hi/FOLR2/OSM macrophage identities toward LYVE1lo/MHCII_hi macrophages, monocyte-derived (MO_VCAN, MO_CD16) and dendritic (cDC2) populations, with the most pronounced monocyte/inflammatory infiltration and proliferation signal in acute MIS-C; MIS-C and MIS-C follow-up estimates are based on only 2 and 1 patients, respectively, so those specific values should be treated with caution.
+</solution>

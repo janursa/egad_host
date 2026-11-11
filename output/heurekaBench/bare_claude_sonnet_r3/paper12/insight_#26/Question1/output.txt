@@ -1,0 +1,15 @@
+<solution>
+Dataset: 12,330 microglia (barrel cortex, mouse) from P5 and P7 pups, control vs. whisker-deprived (developmental sensory-deprivation stress model), clustered into 8 subtypes (Baseline/homeostatic, 3 cell-cycle/proliferative clusters, Neuronal-like, Immature Phagocytic, Interferon-response, Macrophage/perivascular).
+
+Whisker deprivation drives a sharp, age-restricted expansion of an interferon-response microglial subpopulation: 11.0% of deprived P5 microglia vs. 0.47% of control P5 microglia (marker genes: Ifitm3, Isg15, Bst2, Oasl2, Ifi204, Rtp4, Stat1, Rnf213), while at P7 this cluster is essentially absent and unchanged by deprivation (0.40% deprived vs. 0.56% control). This indicates the interferon-responsive state is induced specifically during a narrow early developmental window following sensory deprivation. Within deprived P5 samples, this interferon-response expansion is stronger in males (17.5% of male microglia) than females (4.3%).
+
+Deprivation reduces the fraction of immature/phagocytic microglia (markers: Apoe, Ctsl, Ctsb, Trem2, Tyrobp, Lyz2, Fcgr3) at both ages: 15.7%→12.6% at P5 and 6.6%→3.6% at P7, consistent with diminished phagocytic/engulfment capacity accompanying the interferon shift.
+
+The homeostatic/Baseline microglia fraction (Cd33, Siglech, Gas6, Sirpa, Tyrobp) decreases modestly with deprivation overall (39.6% control vs. 35.7% deprived).
+
+Proliferating microglia (combined cell-cycle clusters) rise substantially with age (P5 ≈31% to P7 ≈45%) but are not markedly altered by deprivation itself, indicating the deprivation effect is largely independent of overall proliferation.
+
+A small perivascular macrophage-like cluster (Pf4, Mrc1, F13a1, Cd36) is modestly increased with deprivation (0.88%→1.38%), though cell numbers are low.
+
+Overall, developmental sensory (whisker) deprivation triggers a transient, sex-biased surge of type-I interferon-responsive microglia specifically at P5, coupled with a reduction in phagocytic microglia at both P5 and P7, while homeostatic microglia decline slightly and proliferation is largely unaffected — consistent with interferon-responsive microglia as a distinct, developmentally restricted state that shapes cortical (barrel map) remodeling under early-life sensory stress.
+</solution>

@@ -1,0 +1,9 @@
+<solution>
+In this myonuclei/myofiber snRNA-seq/scRNA-seq dataset (87,522 cells; nuclei subset n=74,626, split roughly evenly old vs young donors), two lines of evidence point to a slow-to-fast myonuclear shift with age.
+
+1) Fiber-type nuclear composition shift: among myonuclei classified as type I (slow) or type II (fast) by annotation_level0, the fraction of type II (fast) nuclei increases with age while type I (slow) decreases (pooled: type I 61.7%→53.6%, type II 35.1%→41.4%, old vs young). The same direction holds in a per-donor analysis (mean %fast nuclei: old 37.8% vs young 30.4%, median 45.6% vs 34.1%), though donor-to-donor variability is high and the difference does not reach significance (Mann-Whitney p=0.45, n=7 old vs 6 young donors).
+
+2) Loss of slow-fiber transcriptional identity within type I nuclei: in nuclei still classified as type I, canonical slow-fiber genes are lower in old vs young samples — MYH7 (1.24 vs 1.56 mean expression), ATP2A2/SERCA2 (1.96 vs 2.43), and MYL2 (1.64 vs 1.86) — indicating a weakening of the slow gene program in aged slow-fiber nuclei rather than a large gain of fast-specific markers. Type II nuclei show comparatively minor age-related changes in fast markers (MYH1, TNNT3).
+
+Together, the dataset shows the slow-to-fast myonuclear shift is indicated by (a) a relative increase in the proportion of type II (fast) myonuclei at the expense of type I (slow) nuclei in aged muscle, and (b) downregulation of slow-identity genes (MYH7, ATP2A2, MYL2) within the remaining type I nuclei of aged donors.
+</solution>

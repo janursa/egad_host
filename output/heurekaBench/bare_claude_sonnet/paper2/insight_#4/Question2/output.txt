@@ -1,0 +1,9 @@
+<solution>
+The myeloid compartment expands markedly in myocarditis: myeloid cells rise from ~3.6% of all cardiac cells in healthy tissue to ~13.0% in myocarditis (dataset1, ~3.6-fold increase), one of the largest compositional shifts alongside endothelial and lymphocyte expansion, while cardiomyocyte and mural cell fractions contract.
+
+Within the myeloid compartment (my_dataset), this expansion is driven by a reshaping of macrophage/monocyte subpopulations rather than a uniform increase. The MP_LYVE1lo/MHCII_hi macrophage population (inflammatory, monocyte-derived-like) becomes dominant, rising from 29.8% of myeloid cells in normal tissue to 54.5% in myocarditis, and is the single largest population in disease. Classical/non-classical monocytes also expand substantially: MO_VCAN monocytes increase from 1.7% to 7.7%, and MO_CD16 monocytes from 0.5% to 3.3%, consistent with active monocyte recruitment/infiltration. cDC2 dendritic cells similarly expand (2.8% to 12.2%), and MP_NFKB (activated/inflammatory) macrophages modestly increase (1.6% to 2.9%).
+
+In contrast, resident tissue-homeostatic macrophage populations are relatively depleted in myocarditis: MP_LYVE1hi/MHCII_lo macrophages drop from 20.6% to 3.7%, MP_FOLR2 macrophages from 10.9% to 1.1%, MP_OSM macrophages from 10.5% to 1.0%, and proliferating macrophages (MP_prolif) from 6.6% to 1.6%. MP_TREM2 macrophages remain roughly stable (4.2% to 5.2%).
+
+Overall, myeloid expansion in myocarditis reflects an influx of monocytes and monocyte-derived inflammatory macrophages (MP_LYVE1lo/MHCII_hi, MO_VCAN, MO_CD16) and dendritic cells (cDC2) that come to dominate the compartment, accompanied by a proportional loss of resident, homeostatic macrophage subsets (MP_LYVE1hi/MHCII_lo, MP_FOLR2, MP_OSM, MP_prolif).
+</solution>

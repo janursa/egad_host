@@ -9,9 +9,11 @@ user's next message after a design/results review is presented (marked by
 `mark_awaiting_feedback.py`), and POSTs the raw text to this server, along
 with the `design.md`/`findings.md` content that was actually shown
 (`presented` field — read verbatim off disk, not summarized) so a record has
-both sides of the exchange. No curation yet — `POST /interactions` just
-appends one JSON line to `memory_bank/interactions.jsonl`. Turning that into
-`memory_bank/memory_blob.jsonl` lessons is a separate, not-yet-built step.
+both sides of the exchange. `POST /interactions` just appends one JSON line to `memory_bank/interactions.jsonl`.
+Weekly (cron), `consolidate.py run` has Sonnet propose lessons into `pending.jsonl` and
+archives the processed interactions; you then `consolidate.py review` / `approve` / `reject`
+(approved ones land in `memory_blob.jsonl`). It never creates tags: unfit lessons are
+flagged `needs_tag`.
 
 ## Run it
 1. Server side, host root `.env` (see `.env.example`):

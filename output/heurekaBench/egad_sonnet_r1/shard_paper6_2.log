@@ -1,0 +1,6 @@
+running: paper6 | insight #2 | Question1
+
+results: ../../temp/heurekaBench/egad_sonnet_r1/processed_results.json
+skip (exists): ../../temp/heurekaBench/egad_sonnet_r1/paper6/insight_#2/Question1
+
+results: ../../temp/heurekaBench/egad_sonnet_r1/processed_results.json

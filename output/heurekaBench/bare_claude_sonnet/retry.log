@@ -1,0 +1,8 @@
+running: paper7 | insight #5 | Question1
+skip (exists): /home/jnourisa/projs/ongoing/egad_host/temp/heurekaBench/bare_claude_sonnet/paper7/insight_#5/Question2
+
+results: /home/jnourisa/projs/ongoing/egad_host/temp/heurekaBench/bare_claude_sonnet/processed_results.json
+skip (exists): /home/jnourisa/projs/ongoing/egad_host/temp/heurekaBench/bare_claude_sonnet/paper2/insight_#4/Question1
+running: paper2 | insight #4 | Question2
+
+results: /home/jnourisa/projs/ongoing/egad_host/temp/heurekaBench/bare_claude_sonnet/processed_results.json

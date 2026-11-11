@@ -1,0 +1,5 @@
+Consistent per-donor increase in every one of the 4 old mice vs. all 4 young mice, so this is a robust, not outlier-driven, effect.
+
+<solution>
+Total immune cell fraction of the ovary more than doubles with age: 9.2% of cells in young ovaries vs 21.0% in old ovaries (pooled), and this increase is consistent across all individual donors (per-mouse mean 9.2% ± 1.5% in young vs 21.5% ± 3.2% in old, n=4 mice per group, no overlap between groups). The expansion is driven mainly by T lymphocytes, which increase roughly 4-fold (2.3% young vs 8.9% old) and by phagocytes/macrophages (Phagocytes A subset: 3.8% young vs 6.9% old), while Phagocytes B remain essentially unchanged (2.6% in both groups). B lymphocytes also increase, from 0.5% in young to 2.7% in old, though they remain the smallest immune population in both age groups. Overall, aged ovaries show a marked accumulation of immune cells, with T cells and macrophages/phagocytes as the dominant contributors, consistent with increased immune infiltration/inflammation ("inflammaging") in the aging ovarian microenvironment.
+</solution>

@@ -1,0 +1,7 @@
+<solution>
+Within the TNFRSF12A+ (TNF+) MuSC subpopulation, old donors show 414 significantly upregulated and 771 downregulated genes versus young donors (Wilcoxon, adj p<0.05) in the full cohort; however, age and donor sex are confounded in this subset (young cells are ~100% male, old cells ~80% female), so results were re-run restricted to male donors only to isolate the age effect from sex-linked genes (XIST, RPS4Y1, DDX3Y, etc., which otherwise dominate the raw comparison).
+
+In the sex-matched (male-only) comparison, old TNFRSF12A+ MuSCs show upregulation of myogenic commitment/differentiation genes (MYF5, MYF6), smooth-muscle/contractile and cytoskeletal genes (TAGLN, MYL9, MGP, S100A4, TUBB2B), stress-response and transcription-factor genes (BHLHE40, KLF4, CXXC5, DEPP1), and ERFE, CLEC2B. Downregulated genes with age include multiple basement-membrane/extracellular-matrix components (COL15A1, NID1, FBLN1, MATN2, CTGF/CCN2), metabolic genes (HK2, MTHFD2, PITPNC1), and MAFB, TPM3, BACH1, ABCA1, SRGAP1, TJP1.
+
+Overall pattern: aged TNFRSF12A+ MuSCs shift toward increased expression of myogenic differentiation and contractile/cytoskeletal genes alongside loss of basement-membrane/ECM and metabolic-support gene expression, consistent with a shift away from the quiescent stem-cell-supportive niche state toward a more differentiation-primed, stress-associated profile with age. Full DE tables are saved at temp/tnfrsf12a_old_vs_young_DE.csv (full cohort) and temp/tnfrsf12a_old_vs_young_males_DE.csv (sex-matched).
+</solution>

@@ -1,6 +1,6 @@
 # Drug Repurposing — Reference
 
-Methodology for drug repurposing in immune aging and disease contexts. Used by `data_analyst_agent` when running drug repurposing tasks.
+Methodology for drug repurposing in immune aging and disease contexts. Used by `executer` when running drug repurposing tasks.
 
 ---
 

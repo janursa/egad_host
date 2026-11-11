@@ -1,0 +1,8 @@
+skip (exists): ../../temp/heurekaBench/egad_sonnet/paper9/insight_#14/Question1
+skip (exists): ../../temp/heurekaBench/egad_sonnet/paper9/insight_#14/Question2
+skip (exists): ../../temp/heurekaBench/egad_sonnet/paper9/insight_#15/Question1
+skip (exists): ../../temp/heurekaBench/egad_sonnet/paper9/insight_#16/Question1
+skip (exists): ../../temp/heurekaBench/egad_sonnet/paper9/insight_#17/Question1
+skip (exists): ../../temp/heurekaBench/egad_sonnet/paper9/insight_#18/Question1
+
+results: ../../temp/heurekaBench/egad_sonnet/processed_results.json

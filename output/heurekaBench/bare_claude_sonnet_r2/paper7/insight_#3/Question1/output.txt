@@ -1,0 +1,9 @@
+<solution>
+In the TNFRSF12A+ MuSC subpopulation (n=1902 cells, 12 donors), old vs young comparison (Wilcoxon test) initially showed strong sex-linked gene signals (XIST, RPS4Y1, DDX3Y) because sex was confounded with age in this subset (young cells were 100% male, old cells were 80% female). Restricting the comparison to male donors only (old: 3 donors/169 cells; young: 5 donors/1045 cells) to remove this confound yielded 414 significant DEGs (padj<0.05).
+
+Genes upregulated with age include myogenic commitment/differentiation factors MYF5 and MYF6, contractile/myofibroblast-like genes TAGLN and MYL9, extracellular matrix genes MGP and APOD, stress/inflammation-associated genes BHLHE40, ERFE, CLEC2B and DEPP1, and cell-cycle/proliferation genes CDC25B, KLF4, TUBB2B and S100A4.
+
+Genes downregulated with age include extracellular matrix and basement membrane components COL15A1, NID1, FBLN1 and MATN2, one-carbon/folate metabolism gene MTHFD2, glycolysis-related gene HK2, and other metabolic/transport genes PITPNC1, SLC22A3, ABCA1, TPM3 and SRPRB.
+
+Overall, aged TNFRSF12A+ MuSCs show increased expression of myogenic differentiation and stress/inflammatory response genes alongside a shift toward a more contractile, myofibroblast-like transcriptional signature, accompanied by loss of extracellular matrix/basement-membrane gene expression and reduced expression of core metabolic genes (glycolysis, one-carbon metabolism), consistent with altered stemness, metabolic dysregulation, and impaired niche/matrix interaction with age.
+</solution>

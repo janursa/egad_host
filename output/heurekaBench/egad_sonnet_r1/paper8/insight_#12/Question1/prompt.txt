@@ -1,0 +1,26 @@
+Task: Analyze the provided single-cell dataset and answer the biology question.
+
+Input Data:
+Path: /vol/projects/jnourisa/egad/external/scHeurekaBench/scheurekabench/benchmark/scdata/paper8/data/mouse_data.h5ad
+Description: Epithelial cells collected from 30 segments across the proximal (1) to distal (30) ends of the mouse small intestine.
+
+Path: /vol/projects/jnourisa/egad/external/scHeurekaBench/scheurekabench/benchmark/scdata/paper8/data/domain_mapping.json
+Description: Domain names as keys mapped to segments available in the mouse dataset.
+
+Question:
+How do enterocyte domains (A, B, and C) respond transcriptionally to different dietary challenges?
+
+Output Format:
+Return the summary of an answer wrapped inside XML-style tags <solution> and </solution>.
+
+Guidelines for the output format:
+- Base the answer strictly on the results derived from the dataset.
+- Provide a fact-based summary (not a narrative or manuscript-style report).
+- Do not use extra formatting such as bullet points or section headers.
+- Include all key findings that directly address the question, emphasizing those most relevant to the answer.
+
+Run notes (benchmark, headless):
+- Run every subagent in the foreground and wait for it to return; never end your turn while one is running (the process exits when you end your turn).
+- No user is available. Wherever the workflow asks the user (interpretation choices, clarifications), pick the recommended/most plausible option yourself, record it in log.md, and continue. Do not archive.
+- Use task name `heureka_f1_paper8_12_question1`.
+- When findings.md is final, end your last message with the <solution>...</solution> answer, written from findings.md.

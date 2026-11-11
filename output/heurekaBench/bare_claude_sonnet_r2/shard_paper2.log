@@ -1,0 +1,4 @@
+running: paper2 | insight #4 | Question1
+running: paper2 | insight #4 | Question2
+
+results: ../../temp/heurekaBench/bare_claude_sonnet_r2/processed_results.json

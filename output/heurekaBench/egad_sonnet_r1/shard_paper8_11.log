@@ -1,0 +1,8 @@
+running: paper8 | insight #11 | Question1
+  !! no <solution> in ../../temp/heurekaBench/egad_sonnet_r1/paper8/insight_#11/Question1/output.txt
+
+results: ../../temp/heurekaBench/egad_sonnet_r1/processed_results.json
+running: paper8 | insight #11 | Question1
+  !! no <solution> in ../../temp/heurekaBench/egad_sonnet_r1/paper8/insight_#11/Question1/output.txt
+
+results: ../../temp/heurekaBench/egad_sonnet_r1/processed_results.json

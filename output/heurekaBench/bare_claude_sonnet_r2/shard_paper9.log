@@ -1,0 +1,8 @@
+running: paper9 | insight #14 | Question1
+running: paper9 | insight #14 | Question2
+running: paper9 | insight #15 | Question1
+running: paper9 | insight #16 | Question1
+running: paper9 | insight #17 | Question1
+running: paper9 | insight #18 | Question1
+
+results: ../../temp/heurekaBench/bare_claude_sonnet_r2/processed_results.json

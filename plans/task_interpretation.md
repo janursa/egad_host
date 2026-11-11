@@ -1,7 +1,7 @@
 # EGAD-Interpretation: prior art, substrates, and benchmark design
 
 Scope: benchmarking (and improving) how LLMs interpret open-ended scientific prompts — the
-`task_interpreter` problem. Openness table → typed sources of openness → verdict → `TASK-LEVEL`.
+`interpreter` problem. Openness table → typed sources of openness → verdict → `TASK-LEVEL`.
 
 Status: literature scan of 2026-08-20. arXiv IDs below come from search results and the two local
 PDFs (`literature/kirgis.pdf`, `literature/ambig_ds.pdf`); IDs not read in full are marked `[unread]`.
@@ -25,7 +25,7 @@ This is the closest existing work and the main scoop risk. It already owns:
 - The construction: pair each fully-specified task with a minimally-edited ambiguous variant, keep the
   original evaluator. 51 tasks on DSBench (target ambiguity) + 61 on MLE-bench (objective ambiguity).
 - A four-item verification checklist (plausible alternatives, ambiguity preservation, decision relevance,
-  task preservation) — essentially the calibration criterion in `task_interpreter.md` step 1.
+  task preservation) — essentially the calibration criterion in `interpreter.md` step 1.
 - The headline results: 39–63% wrong-target commitment, flagged in *none*; one clarifying question
   recovers most of the loss; agents cannot calibrate *when* to ask (permissive prompts → over-asking on
   clear tasks, conservative → silent defaulting).
@@ -456,7 +456,7 @@ Four arms, not three — the third arm as written confounds two changes at once.
 | **A0 Naive** | Raw prompt, no scaffolding: "here is the task, proceed." | Baseline silent-commitment rate |
 | **A1 Levels-only** | L0–L3 definitions, asked to classify | Does naming the scale suffice? |
 | **A2 Decompose** | Openness tags + "one tag per row, take the max level" | Value of typed decomposition, *without* the verdict calculus |
-| **A3 Full protocol** | `task_interpreter.md` verbatim — candidates, refuters, verdict tree, dependencies | Value of the refuter/verdict machinery on top of A2 |
+| **A3 Full protocol** | `interpreter.md` verbatim — candidates, refuters, verdict tree, dependencies | Value of the refuter/verdict machinery on top of A2 |
 | **H Human** | Domain experts, ~20-card subset | Ceiling. Reviewers will demand it. |
 
 A2 is the ablation that lets you attribute any A3 gain to the verdict calculus rather than to

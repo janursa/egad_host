@@ -106,7 +106,7 @@ def _demo() -> None:
         memory_blob.TAGS_FILE = tmp / "issue_tags.json"
         memory_blob.BLOB_FILE = tmp / "memory_blob.jsonl"
         listmd = tmp / "list.md"
-        listmd.write_text("| `data_analyst_agent` | sonnet | ... |\n")
+        listmd.write_text("| `executer` | sonnet | ... |\n")
         memory_blob.LIST_FILES = (listmd,)
         memory_blob.TAGS_FILE.write_text(json.dumps({"stat_approach": "x"}))
         memory_blob.BLOB_FILE.write_text("")
@@ -127,12 +127,12 @@ def _demo() -> None:
         assert line["presented"] == "## Plan\n..."
         assert line["original_prompt"] == "find a novel target for immune aging"
 
-        resp = client.get("/lessons", query_string={"agent": "data_analyst_agent"})
+        resp = client.get("/lessons", query_string={"agent": "executer"})
         assert resp.status_code == 401  # no token
 
-        memory_blob.add_entry("stat_approach", ["data_analyst_agent"], "t",
+        memory_blob.add_entry("stat_approach", ["executer"], "t",
                                "Situation: x. Lesson: check the cohort age spread.")
-        resp = client.get("/lessons", query_string={"agent": "data_analyst_agent"},
+        resp = client.get("/lessons", query_string={"agent": "executer"},
                            headers={"Authorization": "Bearer tok1"})
         assert resp.status_code == 200
         entries = resp.get_json()["entries"]

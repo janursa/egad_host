@@ -1,6 +1,6 @@
 # Aging Clocks — Reference
 
-This file is the canonical reference for aging-clock work done by `data_analyst_agent`. It covers available clocks, hard rules, execution commands, per-clock usage patterns, and the mandatory output format.
+This file is the canonical reference for aging-clock work done by `executer`. It covers available clocks, hard rules, execution commands, per-clock usage patterns, and the mandatory output format.
 
 ---
 

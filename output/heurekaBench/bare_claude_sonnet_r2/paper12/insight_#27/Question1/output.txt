@@ -1,0 +1,11 @@
+<solution>
+Dataset: 12,330 microglia from mouse barrel cortex, whisker-deprivation (Control vs Deprived) at P5 and P7, with 8 annotated microglial states including a distinct "Interferon-response" cluster.
+
+Marker analysis (Wilcoxon, cluster vs rest) confirms this cluster is defined by a canonical type-I interferon-stimulated gene program: Ifitm3, Isg15, Irf7, Stat1, Oasl2, Rtp4, Bst2, Zbp1, Ifit2/Ifit3, Rnf213, Ifi204 (all top-ranked, adj. p < 1e-70), consistent with an IFN-I-activated microglial state.
+
+This state is strongly condition- and age-restricted: it makes up only 0.47% of microglia in Control_P5 (14/1,241 cells) and 0.56%/0.40% in Control_P7/Deprived_P7, but expands to 11.0% (281/2,552 cells) specifically in Deprived_P5. This is an ~20-fold enrichment that is unique to sensory deprivation at P5 and resolves by P7, indicating the IFN-I response is a transient, deprivation-triggered state confined to a narrow early developmental window rather than a stable resident microglial subtype.
+
+Relative to other microglial states, IFN-I-responsive cells show elevated Axl (TAM-family receptor linked to phagocytic/synaptic-pruning function, ~0.41 vs 0.06-0.13 in other clusters) while retaining C1qa/C1qb expression comparable to baseline microglia, and modestly reduced homeostatic markers (P2ry12, Tmem119) relative to Baseline/S-phase clusters but not as low as the dedicated Immature Phagocytic/Macrophage clusters. Cell-cycle phase is mixed (47% G1, 34% S, 19% G2M), unlike the dedicated proliferative (G1/M, S Phase) clusters, showing this is not simply a proliferation artifact.
+
+Together, these results indicate IFN-I-responsive microglia form a short-lived, activity/sensory-deprivation-induced state occurring during a discrete early postnatal window (P5) in barrel cortex, coupling an interferon-stimulated transcriptional program with elevated Axl expression, suggesting a role in mediating deprivation-driven, activity-dependent remodeling (e.g., synaptic pruning) of developing cortical circuits rather than representing baseline homeostatic or purely proliferative microglia.
+</solution>

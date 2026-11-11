@@ -1,0 +1,5 @@
+Analyzed cell-type proportions per mouse (donor-level, n=4 young vs 4 old) using the annotated `cell_type`/`cluster.names` fields in the aging mouse ovary atlas.
+
+<solution>
+Among immune populations (B cells, T cells, phagocytes), B cells and T cells show the largest and most significant increases in aged ovaries. B cells (B-Lymphocytes) increase from a mean of 0.49% to 2.78% of cells (~5.7-fold increase, p=0.018), and T cells increase from 2.28% to 8.97% (~3.9-fold increase, p=0.00003), the most statistically robust change of any cell type in the dataset. Phagocytes (macrophage/myeloid lineage) also increase, from 6.4% to 9.7% overall (~1.5-fold, p=0.047), driven specifically by the Phagocytes A subcluster (3.7% to 7.0%, ~1.9-fold, p=0.038), while the Phagocytes B subcluster shows no change. Overall, T-lymphocytes show the strongest statistical significance, while B-lymphocytes show the largest fold-change; both lymphocyte populations expand more than myeloid/phagocyte populations in aged ovaries.
+</solution>

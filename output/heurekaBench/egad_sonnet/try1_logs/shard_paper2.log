@@ -1,0 +1,5 @@
+skip (exists): ../../temp/heurekaBench/egad_sonnet/paper2/insight_#4/Question1
+running: paper2 | insight #4 | Question2
+  !! no <solution> in ../../temp/heurekaBench/egad_sonnet/paper2/insight_#4/Question2/output.txt
+
+results: ../../temp/heurekaBench/egad_sonnet/processed_results.json
