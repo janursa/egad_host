@@ -1,58 +1,37 @@
 #!/usr/bin/env python3
-"""Structured feedback store: memory_bank/memory_blob.jsonl.
-
-add      -> validate + append one lesson entry (orchestrator is the sole writer, source=HUMAN).
-retrieve -> filter entries by agent and/or issue_tag (line-by-line, no full parse into memory).
-add-tag  -> extend the fixed issue-tag taxonomy in memory_bank/issue_tags.json.
+"""Lesson store: memory_blob.jsonl. One lesson per line:
+{id, issue_tag, keywords[3-6], tier 0|1|2, count, task, date, lesson}
+tier 0 = in egad/CLAUDE.md (capped, needs approval); 1 = retrieved by keyword; 2 = parked, promoted by repetition.
 """
 import argparse
 import datetime
 import json
+import os
 import re
 from pathlib import Path
 
-MEMORY_DIR = Path(__file__).parent
-TAGS_FILE = MEMORY_DIR / "issue_tags.json"
-BLOB_FILE = MEMORY_DIR / "memory_blob.jsonl"
-# Agent names are registered in two places: the host's own agents/list.md and
-# egad's agents/list.md (egad ships as a submodule one level down).
-LIST_FILES = (MEMORY_DIR.parent / "agents" / "list.md", MEMORY_DIR.parent / "egad" / "agents" / "list.md")
-EXTRA_AGENTS = {"orchestrator"}
-MAX_LESSON_WORDS = 100
+DIR = Path(__file__).parent
+TAGS_FILE = DIR / "issue_tags.json"
+BLOB_FILE = DIR / "memory_blob.jsonl"
+CLAUDE_MD = Path(os.environ.get("EGAD_CLAUDE_MD", DIR.parent.parent / "egad" / "CLAUDE.md"))
+MAX_WORDS, MAX_TIER0 = 100, 25
+BEGIN, END = "<!-- memory:tier0 -->", "<!-- /memory:tier0 -->"
 
 
 def load_tags() -> dict:
     return json.loads(TAGS_FILE.read_text())
 
 
-def load_agents() -> set:
-    names = set()
-    for f in LIST_FILES:
-        try:
-            names |= set(re.findall(r"\|\s*`([a-zA-Z_]+)`\s*\|", f.read_text()))
-        except OSError:
-            pass
-    return names | EXTRA_AGENTS
-
-
-def validate_entry(issue_tag: str, agents: list, lesson: str) -> None:
-    tags = load_tags()
-    if issue_tag not in tags:
-        raise ValueError(f"Unknown issue_tag '{issue_tag}'. Known: {sorted(tags)}. "
-                          f"Use add-tag first if this is genuinely new.")
-    valid_agents = load_agents()
-    if not agents:
-        raise ValueError("agents must be a non-empty list.")
-    for a in agents:
-        if a not in valid_agents:
-            raise ValueError(f"Unknown agent '{a}'. Known: {sorted(valid_agents)}.")
-    lower = lesson.lower()
-    if "situation" not in lower or "lesson" not in lower:
-        raise ValueError("lesson must contain both a 'situation:' and a 'lesson:' part, "
-                          "e.g. 'Situation: <one sentence>. Lesson: <what was learned>.'")
-    n_words = len(lesson.split())
-    if n_words >= MAX_LESSON_WORDS:
-        raise ValueError(f"lesson too long ({n_words} words, max {MAX_LESSON_WORDS}).")
+def validate(issue_tag: str, keywords: list, lesson: str) -> None:
+    if issue_tag not in load_tags():
+        raise ValueError(f"Unknown issue_tag '{issue_tag}'. Known: {sorted(load_tags())}.")
+    if not 3 <= len(keywords) <= 6 or not all(isinstance(k, str) and k.strip() for k in keywords):
+        raise ValueError("keywords: 3-6 non-empty trigger words required.")
+    low = lesson.lower()
+    if "situation" not in low or "lesson" not in low:
+        raise ValueError("lesson must have 'Situation: ... Lesson: ...'.")
+    if len(lesson.split()) >= MAX_WORDS:
+        raise ValueError(f"lesson too long (max {MAX_WORDS} words).")
 
 
 def read_all() -> list:
@@ -61,142 +40,93 @@ def read_all() -> list:
     return [json.loads(l) for l in BLOB_FILE.read_text().splitlines() if l.strip()]
 
 
-def _write_all(entries: list) -> None:
+def write_all(entries: list) -> None:
     tmp = BLOB_FILE.with_suffix(".tmp")
     tmp.write_text("".join(json.dumps(e) + "\n" for e in entries))
     tmp.replace(BLOB_FILE)
 
 
-def _next_id(entries: list) -> str:
-    return "L%d" % (max([int(e["id"][1:]) for e in entries if e.get("id")] or [0]) + 1)
-
-
-def add_entry(issue_tag: str, agents: list, task: str, lesson: str) -> dict:
-    validate_entry(issue_tag, agents, lesson)
+def add(issue_tag: str, keywords: list, lesson: str, task: str = "", tier: int = 2, count: int = 1) -> dict:
+    validate(issue_tag, keywords, lesson)
     entries = read_all()
-    entry = {
-        "id": _next_id(entries),
-        "issue_tag": issue_tag,
-        "agents": agents,
-        "task": task,
-        "date": datetime.date.today().isoformat(),
-        "source": "HUMAN",  # ponytail: only writer today; extend if another source starts writing
-        "lesson": lesson.strip(),
-    }
-    with BLOB_FILE.open("a") as f:
-        f.write(json.dumps(entry) + "\n")
-    return entry
+    e = {"id": "L%d" % (max([int(x["id"][1:]) for x in entries] or [0]) + 1), "issue_tag": issue_tag,
+         "keywords": [k.lower().strip() for k in keywords], "tier": tier, "count": count, "task": task,
+         "date": datetime.date.today().isoformat(), "lesson": lesson}
+    write_all(entries + [e])
+    return e
 
 
-def update_entry(entry_id: str, lesson: str, agents: list = None) -> dict:
+def bump(lesson_id: str) -> dict:
+    """Same lesson seen again: count+1; tier 2 -> 1 at 2 repeats. Tier 0 is never set here (needs approval)."""
     entries = read_all()
     for e in entries:
-        if e.get("id") == entry_id:
-            validate_entry(e["issue_tag"], agents or e["agents"], lesson)
-            e["lesson"] = lesson.strip()
-            if agents:
-                e["agents"] = agents
-            e["date"] = datetime.date.today().isoformat()
-            _write_all(entries)
+        if e["id"] == lesson_id:
+            e["count"] += 1
+            if e["tier"] == 2 and e["count"] >= 2:
+                e["tier"] = 1
+            write_all(entries)
             return e
-    raise ValueError(f"No lesson with id '{entry_id}'.")
+    raise KeyError(lesson_id)
 
 
-def retrieve(agent: str = None, issue_tag: str = None) -> list:
-    if not BLOB_FILE.exists():
-        return []
-    out = []
-    with BLOB_FILE.open() as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            entry = json.loads(line)
-            if agent and agent not in entry["agents"]:
-                continue
-            if issue_tag and issue_tag != entry["issue_tag"]:
-                continue
-            out.append(entry)
-    return out
+def match(prompt: str, k: int = 5, exclude=()) -> list:
+    """Tier-1 lessons with >=1 keyword in the prompt, best (most hits, then most repeated) first."""
+    words = set(re.findall(r"[a-z0-9_+-]+", prompt.lower()))
+    low = prompt.lower()
+    scored = []
+    for e in read_all():
+        if e["tier"] != 1 or e["id"] in exclude:
+            continue
+        hits = sum((kw in words) if " " not in kw else (kw in low) for kw in e["keywords"])
+        if hits:
+            scored.append((hits, e["count"], e))
+    scored.sort(key=lambda t: t[:2], reverse=True)
+    return [e for *_, e in scored[:k]]
 
 
-def add_tag(tag: str, description: str) -> None:
-    tags = load_tags()
-    if tag in tags:
-        raise ValueError(f"Tag '{tag}' already exists: {tags[tag]}")
-    tags[tag] = description
-    TAGS_FILE.write_text(json.dumps(tags, indent=2) + "\n")
+def promote_tier0(lesson_id: str) -> None:
+    """Approved: lesson goes into the marked block of egad/CLAUDE.md (capped)."""
+    entries = read_all()
+    e = next(x for x in entries if x["id"] == lesson_id)
+    text = CLAUDE_MD.read_text()
+    if BEGIN not in text:
+        text = text.rstrip("\n") + f"\n\n## Learned rules\n{BEGIN}\n{END}\n"
+    head, rest = text.split(BEGIN)
+    body, tail = rest.split(END)
+    lines = [l for l in body.strip().splitlines() if l.strip()]
+    if len(lines) >= MAX_TIER0:
+        raise ValueError(f"tier 0 full ({MAX_TIER0} lines) — demote one first.")
+    lines.append(f"- [{e['id']}] {e['lesson']}")
+    CLAUDE_MD.write_text(head + BEGIN + "\n" + "\n".join(lines) + "\n" + END + tail)
+    e["tier"] = 0
+    write_all(entries)
 
 
-def _format_for_prompt(entries: list) -> str:
-    return "\n".join(f"- [{e['issue_tag']}] {e['lesson']}" for e in entries)
-
-
-def _demo() -> None:
-    import tempfile
-    global TAGS_FILE, BLOB_FILE, LIST_FILES
-    real_tags, real_blob, real_lists = TAGS_FILE, BLOB_FILE, LIST_FILES
-    with tempfile.TemporaryDirectory() as d:
-        tmp = Path(d)
-        TAGS_FILE = tmp / "issue_tags.json"
-        BLOB_FILE = tmp / "memory_blob.jsonl"
-        listmd = tmp / "list.md"
-        LIST_FILES = (listmd,)
-        TAGS_FILE.write_text(json.dumps({"stat_approach": "statistical method issues"}))
-        BLOB_FILE.write_text("")
-        listmd.write_text("| `executer` | sonnet | ... |\n")
-
-        entry = add_entry(
-            "stat_approach", ["executer"], "aging_clock_task",
-            "Situation: used wrong cohort. Lesson: check age distribution first.",
-        )
-        assert entry["source"] == "HUMAN"
-        got = retrieve(agent="executer")
-        assert len(got) == 1 and got[0]["lesson"] == entry["lesson"]
-        assert retrieve(agent="orchestrator") == []  # EXTRA_AGENTS is valid for add, not retrieved here
-        try:
-            add_entry("stat_approach", ["nonexistent_agent"], "t", "Situation: x. Lesson: y.")
-            raise AssertionError("expected ValueError for unknown agent")
-        except ValueError:
-            pass
-        add_tag("new_tag", "a new kind of issue")
-        assert json.loads(TAGS_FILE.read_text())["new_tag"] == "a new kind of issue"
-    TAGS_FILE, BLOB_FILE, LIST_FILES = real_tags, real_blob, real_lists
-    print("ok")
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("add")
+    a.add_argument("--issue-tag", required=True); a.add_argument("--keywords", required=True)
+    a.add_argument("--lesson", required=True); a.add_argument("--task", default=""); a.add_argument("--tier", type=int, default=1)
+    t = sub.add_parser("add-tag"); t.add_argument("tag"); t.add_argument("description")
+    sub.add_parser("list")
+    m = sub.add_parser("match"); m.add_argument("prompt")
+    p = sub.add_parser("tier0"); p.add_argument("id")
+    args = ap.parse_args()
+    if args.cmd == "add":
+        print(add(args.issue_tag, args.keywords.split(","), args.lesson, args.task, args.tier))
+    elif args.cmd == "add-tag":
+        tags = load_tags(); tags[args.tag] = args.description
+        TAGS_FILE.write_text(json.dumps(tags, indent=2) + "\n")
+    elif args.cmd == "list":
+        for e in read_all():
+            print(f"[{e['id']}] t{e['tier']} x{e['count']} {e['issue_tag']} {e['keywords']}: {e['lesson']}")
+    elif args.cmd == "match":
+        for e in match(args.prompt):
+            print(f"[{e['id']}] {e['lesson']}")
+    elif args.cmd == "tier0":
+        promote_tier0(args.id)
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    sub = p.add_subparsers(dest="cmd", required=True)
-
-    a = sub.add_parser("add")
-    a.add_argument("--issue-tag", required=True)
-    a.add_argument("--agents", required=True, help="comma-separated agent names")
-    a.add_argument("--task", required=True)
-    a.add_argument("--lesson", required=True)
-
-    r = sub.add_parser("retrieve")
-    r.add_argument("--agent")
-    r.add_argument("--issue-tag")
-    r.add_argument("--format", choices=["text", "json"], default="text")
-
-    t = sub.add_parser("add-tag")
-    t.add_argument("--tag", required=True)
-    t.add_argument("--description", required=True)
-
-    import sys
-    if len(sys.argv) > 1 and sys.argv[1] == "--self-test":
-        _demo()
-        sys.exit(0)
-
-    args = p.parse_args()
-
-    if args.cmd == "add":
-        entry = add_entry(args.issue_tag, args.agents.split(","), args.task, args.lesson)
-        print(json.dumps(entry))
-    elif args.cmd == "retrieve":
-        entries = retrieve(args.agent, args.issue_tag)
-        print(_format_for_prompt(entries) if args.format == "text" else json.dumps(entries))
-    elif args.cmd == "add-tag":
-        add_tag(args.tag, args.description)
-        print(f"added tag '{args.tag}'")
+    main()

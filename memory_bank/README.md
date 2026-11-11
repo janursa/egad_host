@@ -1,39 +1,12 @@
 # memory_bank
 
-Raw feedback-interaction log. Host infra, not part of `egad` — collects
-what users actually said, no LLM summarization involved.
+Feedback memory for egad. No agents involved at capture or recall time.
 
-## Flow
-`egad/.claude/hooks/capture_feedback.py` fires automatically on the
-user's next message after a design/results review is presented (marked by
-`mark_awaiting_feedback.py`), and POSTs the raw text to this server, along
-with the `design.md`/`findings.md` content that was actually shown
-(`presented` field — read verbatim off disk, not summarized) so a record has
-both sides of the exchange. `POST /interactions` just appends one JSON line to `memory_bank/interactions.jsonl`.
-Weekly (cron), `consolidate.py run` has Sonnet propose lessons into `pending.jsonl` and
-archives the processed interactions; you then `consolidate.py review` / `approve` / `reject`
-(approved ones land in `memory_blob.jsonl`). It never creates tags: unfit lessons are
-flagged `needs_tag`.
+- **Capture** — `egad/.claude/hooks/memory.py` (UserPromptSubmit) POSTs a pointer per user turn (session id, turn no., transcript path, user message, previous assistant message) to `server.py` → `interactions.jsonl`.
+- **Curate** — `python3 consolidate.py run` (weekly/hourly): Claude reads the transcript turns around each message, adds lessons (tier 2) or bumps repeats (2 repeats → tier 1); processed rows go to `interactions_archive/`.
+- **Tiers** — 0: in `egad/CLAUDE.md` (max 25 lines, `consolidate.py approve <id>`); 1: injected when a keyword matches the prompt (max 5, ≥8-word prompts, once per session); 2: parked.
+- **Review** — `python3 consolidate.py review` lists tier-0 candidates (tier 1, ≥4 repeats). Tags: `issue_tags.json`.
+- **Toggle** — `/memory on|off` in egad.
 
-## Run it
-1. Server side, host root `.env` (see `.env.example`):
-   - `MEMORY_BANK_TOKENS=user1:tok1,user2:tok2` — token->user map, one entry
-     per person allowed to write
-   - `MEMORY_BANK_PORT` — default `5055`
-2. Client side, `egad/.env` (see `egad/.env.example`) — each
-   person using egad sets their own:
-   - `MEMORY_BANK_URL` — where the server is (`http://localhost:5055`, or a
-     tunnel URL)
-   - `MEMORY_BANK_TOKEN` — their own token, must match one value in
-     `MEMORY_BANK_TOKENS` above. Tokens are issued by whoever runs the
-     server — request one from jalil.nourisa@gmail.com.
-3. Start the server: `bash memory_bank/start_server.sh` (backgrounds it with
-   `nohup`, writes a PID file, survives logout; `bash memory_bank/start_server.sh stop`
-   to stop it, `status` to check).
-4. Network-reachable from other machines: `bash memory_bank/start_ngrok.sh`
-   (reuses `server/ngrok` + `NGROK_AUTHTOKEN`; writes the public URL to
-   `MEMORY_BANK_URL` in `egad/.env`). Skip this for localhost-only use.
-
-Not wired into `egad/setup/install.sh` — start it separately. The
-capturing hook fails open (logs to stderr, never blocks) if the server isn't
-configured or reachable.
+Run: `bash memory_bank/start_server.sh` (tmux, each new node). Server: `MEMORY_BANK_TOKENS`/`MEMORY_BANK_PORT` in host `.env`; client: `MEMORY_BANK_URL`/`MEMORY_BANK_TOKEN` in `egad/.env`.
+Checks: `python3 server.py --self-test`, `python3 consolidate.py selftest`.

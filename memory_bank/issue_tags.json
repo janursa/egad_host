@@ -1,10 +1,11 @@
 {
-  "prompt-misinterpretation": "Orchestrator or agent misread the user's intent, scope, or an explicit instruction.",
+  "prompt-misinterpretation": "Misread the user's intent, scope, or an explicit instruction.",
   "stat-methodology": "Wrong statistical test, model, normalization, or adjustment choice.",
-  "literature-error": "A literature claim was missed, misquoted, or overstated relative to the source.",
-  "data-integration-error": "Wrong merge, harmonization, or normalization when combining datasets.",
-  "cohort-selection": "Cohort/sample inclusion, exclusion, or sizing was inadequate for the intended comparison.",
-  "method-choice": "A simpler/more appropriate method existed but a more complex or inappropriate one was used instead.",
-  "rendering-bug": "Bugs in how markdown gets rendered to the review-artifact HTML dashboard",
-  "planner-scope": "Planner (planner) did execution-level work (inspecting/deciding on actual data content) that belongs to the analyst, or vice versa."
+  "literature-error": "A literature claim was missed, misquoted, or overstated.",
+  "data-handling": "Wrong assumption about or handling of data content, integration, or harmonization.",
+  "cohort-selection": "Cohort/sample inclusion, exclusion, or sizing inadequate for the comparison.",
+  "method-choice": "A simpler or more appropriate method existed.",
+  "compute-env": "Cluster, sbatch, singularity, or environment usage.",
+  "plotting-reporting": "How figures, results, or answers were presented.",
+  "general": "Working style or rules that fit none of the above."
 }
